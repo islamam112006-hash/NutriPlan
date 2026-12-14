@@ -15,6 +15,11 @@ import {
   escapeHtml,
 } from "./ui/components.js";
 
+// The app can be served from the domain root or from a subfolder (GitHub Pages serves
+// this project at /NutriPlan/). Every route is built from this base so that reloading
+// or sharing a URL lands back inside the project instead of at the domain root.
+const APP_BASE = new URL("../../", import.meta.url).pathname.replace(/\/$/, "");
+
 const $ = (selector) => document.querySelector(selector);
 
 class FoodLogManager {
@@ -250,13 +255,16 @@ class NutriPlanApp {
         this.renderPage(route.type);
       }
     });
-    if (window.location.pathname === "/" || window.location.pathname === "") {
-      window.history.replaceState({ page: "meals" }, "", "/home");
+    const path = window.location.pathname;
+    if (path === `${APP_BASE}/` || path === APP_BASE || path === "/" || path === "") {
+      window.history.replaceState({ page: "meals" }, "", `${APP_BASE}/home`);
     }
   }
 
   getRoute() {
-    const path = window.location.pathname.replace(/^\//, "").replace(/\/$/, "");
+    let path = window.location.pathname;
+    if (APP_BASE && path.startsWith(APP_BASE)) path = path.slice(APP_BASE.length);
+    path = path.replace(/^\//, "").replace(/\/$/, "");
     if (path.startsWith("meal/")) return { type: "meal-detail", slug: path.replace("meal/", "") };
     if (path === "products") return { type: "products" };
     if (path === "foodlog") return { type: "foodlog" };
@@ -264,8 +272,8 @@ class NutriPlanApp {
   }
 
   navigate(page) {
-    const paths = { meals: "/home", products: "/products", foodlog: "/foodlog" };
-    const path = paths[page] || "/home";
+    const paths = { meals: `${APP_BASE}/home`, products: `${APP_BASE}/products`, foodlog: `${APP_BASE}/foodlog` };
+    const path = paths[page] || `${APP_BASE}/home`;
     if (window.location.pathname !== path) window.history.pushState({ page }, "", path);
     this.closeSidebar();
     this.renderPage(page);
@@ -273,7 +281,7 @@ class NutriPlanApp {
 
   navigateToMeal(meal) {
     const slug = this.slugify(meal.strMeal);
-    window.history.pushState({ page: "meal-detail", mealId: meal.idMeal }, "", `/meal/${slug}`);
+    window.history.pushState({ page: "meal-detail", mealId: meal.idMeal }, "", `${APP_BASE}/meal/${slug}`);
     this.loadMeal(meal.idMeal);
   }
 
