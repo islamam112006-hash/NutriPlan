@@ -1,120 +1,26 @@
-# NutriPlan - JavaScript Starter Project
+# NutriPlan
 
-Welcome to the NutriPlan starter project! The design is fully complete - your task is to bring it to life with JavaScript.
+A food, nutrition and fitness planner in vanilla JavaScript: browse recipes, look up packaged products by name or barcode, and keep a daily food log with a weekly chart.
 
-## 🎯 Project Overview
+**Live demo:** https://islamam112006-hash.github.io/NutriPlan/
 
-NutriPlan is a Food, Nutrition & Fitness Planner web application. The HTML and CSS are ready - you need to implement the JavaScript functionality.
+## Features
 
-## 📁 Project Structure
+- Meal browsing with categories, cuisines, search and a recipe grid
+- Recipe details with ingredients, measures and a nutrition breakdown per serving
+- Product scanner that searches Open Food Facts by name or barcode and filters by Nutri-Score
+- Food log: log a meal with a serving count, see the day's totals, and a weekly calories chart
+- Logged items and favourites are kept in `localStorage`
+- Loading, empty and error states for every API call
 
-```
-starter/
-├── index.html          # Main HTML file (ready)
-├── README.md           # This file
-└── src/
-    ├── css/
-    │   └── style.css   # Styles (ready)
-    └── js/
-        ├── main.js           # Entry point (implement here)
-        ├── api/
-        │   └── mealdb.js     # API module (implement here)
-        ├── state/
-        │   └── appState.js   # State management (implement here)
-        └── ui/
-            └── components.js  # UI components (implement here)
-```
+## Tech
 
-## 🚀 Getting Started
+- HTML, CSS and vanilla JavaScript with ES modules (`src/js/api`, `src/js/state`, `src/js/ui`)
+- TheMealDB for recipes, Open Food Facts for products, and a nutrition analysis API
+- Plotly for the weekly chart
 
-1. Open `index.html` in your browser to see the design
-2. Start implementing the JavaScript files
-3. Begin with `src/js/api/mealdb.js` - fetch data from the API
-4. Then update `src/js/main.js` to load and display data
+## Run it
 
-## 🔗 API Reference
+Serve the folder with any static server, for example `python3 serve.py`, then open the URL it prints. The scripts are ES modules, so opening `index.html` straight from disk will not work.
 
-### TheMealDB API (Free, No API Key Required)
-
-Base URL: `https://www.themealdb.com/api/json/v1/1/`
-
-| Endpoint | Description | Example |
-|----------|-------------|---------|
-| `/categories.php` | Get all categories | [Try it](https://www.themealdb.com/api/json/v1/1/categories.php) |
-| `/search.php?s={query}` | Search meals by name | [Try it](https://www.themealdb.com/api/json/v1/1/search.php?s=chicken) |
-| `/lookup.php?i={id}` | Get meal by ID | [Try it](https://www.themealdb.com/api/json/v1/1/lookup.php?i=52772) |
-| `/filter.php?c={category}` | Filter by category | [Try it](https://www.themealdb.com/api/json/v1/1/filter.php?c=Seafood) |
-| `/filter.php?a={area}` | Filter by area/cuisine | [Try it](https://www.themealdb.com/api/json/v1/1/filter.php?a=Italian) |
-| `/random.php` | Get random meal | [Try it](https://www.themealdb.com/api/json/v1/1/random.php) |
-
-## ✅ Tasks to Complete
-
-### Level 1: Basic Functionality
-- [ ] Fetch and display meal categories in `#categories-grid`
-- [ ] Fetch and display recipes in `#recipes-grid`
-- [ ] Hide the loading overlay when data is loaded
-- [ ] Update the recipe count text
-
-### Level 2: Interactivity
-- [ ] Implement search functionality (use `#search-input`)
-- [ ] Filter recipes when clicking on a category
-- [ ] Show meal details when clicking on a recipe card
-
-### Level 3: Navigation
-- [ ] Implement sidebar navigation between pages
-- [ ] Create different views (Meals, Products, Food Log)
-
-### Level 4: Advanced Features
-- [ ] Add loading states while fetching data
-- [ ] Implement error handling for API calls
-- [ ] Save favorites to localStorage
-
-## 🎨 Key HTML Elements
-
-### Meals Page
-| Element ID | Purpose |
-|------------|---------|
-| `#app-loading-overlay` | Loading screen (hide when ready) |
-| `#categories-grid` | Container for category cards |
-| `#recipes-grid` | Container for recipe cards |
-| `#search-input` | Search input field |
-| `#recipes-count` | Text showing recipe count |
-
-### Product Scanner Page
-| Element ID | Purpose |
-|------------|---------|
-| `#products-section` | Product scanner page container (toggle display) |
-| `#product-search-input` | Product name search input |
-| `#barcode-input` | Barcode number input |
-| `#search-product-btn` | Product search button |
-| `#lookup-barcode-btn` | Barcode lookup button |
-| `#products-grid` | Container for product cards |
-| `#products-count` | Text showing products count |
-| `.nutri-score-filter` | Nutri-Score filter buttons |
-
-### Food Log Page
-| Element ID | Purpose |
-|------------|---------|
-| `#foodlog-section` | Food log page container (toggle display) |
-| `#foodlog-date` | Current date display |
-| `#foodlog-today-section` | Today's nutrition summary |
-| `#logged-items-list` | Container for logged food items |
-| `#weekly-chart` | Weekly chart container (Plotly) |
-| `#clear-foodlog` | Clear all logged items button |
-| `.quick-log-btn` | Quick action buttons |
-
-## 💡 Tips
-
-1. **Start Simple**: First just fetch and log data to console
-2. **Use Modules**: The project uses ES6 modules (`type="module"`)
-3. **Check Console**: Look for TODO messages and errors
-4. **Inspect Design**: The skeleton loaders show the expected card layout
-5. **Navigation**: Use `style.display = "none"` or `style.display = ""` to show/hide sections
-6. **Page State**: Track current page in your app state for navigation
-
-## 🔄 Navigation
-
-To switch between pages, hide/show the relevant sections:
-- **Meals Page**: Show `#search-filters-section`, `#meal-categories-section`, `#all-recipes-section`
-- **Product Scanner**: Show `#products-section`
-- **Food Log**: Show `#foodlog-section`
+Note: the HTML and CSS come from the course starter project; this repo holds the JavaScript implementation.
